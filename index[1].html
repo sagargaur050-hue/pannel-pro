@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Panel Pro</title>
+<style>
+:root{
+  --bg:#0b0f16;
+  --card:#0f1720;
+  --muted:#97a3b2;
+  --accent1:#5eead4;
+  --accent2:#7c3aed;
+  --glow1: 0 6px 18px rgba(124,58,237,0.18);
+  --glass: rgba(255,255,255,0.03);
+  --success:#22c55e;
+}
+*{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#05070a 0%, #08101a 100%);color:#e6eef8}
+.container{max-width:980px;margin:28px auto;padding:20px}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),#2563eb);box-shadow:var(--glow1);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;letter-spacing:1px}
+.h-title{font-size:20px;font-weight:700}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow: 0 4px 22px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+.auth-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form{padding:18px}
+.input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-bottom:12px;outline:none}
+.small{font-size:13px;color:var(--muted);margin-bottom:8px}
+.premium-btn{display:inline-block;padding:12px 18px;border-radius:12px;border:none;cursor:pointer;font-weight:700;background:linear-gradient(90deg,#5b21b6,#06b6d4);color:white;box-shadow: 0 8px 30px rgba(59,130,246,0.18);transition:transform .14s ease, box-shadow .14s ease}
+.premium-btn:active{transform:translateY(1px) scale(.998)}
+.linkish{color:var(--accent1);cursor:pointer;text-decoration:none;font-weight:600}
+.center{display:flex;align-items:center;justify-content:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+
+.dashboard{display:flex;gap:18px;align-items:flex-start}
+.side{width:260px;position:relative}
+.side .status{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));margin-bottom:12px}
+.status-row{display:flex;align-items:center;gap:12px}
+.light{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.06);box-shadow:inset 0 -1px 0 rgba(0,0,0,0.4)}
+.light.active{background:var(--success);box-shadow:0 6px 18px rgba(34,197,94,0.18)}
+
+.main{flex:1}
+.form-card{margin-bottom:12px}
+
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+
+.table{width:100%;border-collapse:collapse;margin-top:10px}
+.table th, .table td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left;font-size:14px;color:#dbeefe}
+.badge{display:inline-block;padding:6px 10px;background:linear-gradient(90deg,#0ea5e9,#7c3aed);border-radius:999px;color:white;font-weight:700;font-size:13px}
+
+.note{font-size:13px;color:#98a6b7;margin-top:8px}
+
+.fade{transition:all .18s ease;opacity:1;transform:none}
+.hidden{opacity:0;transform:translateY(8px);pointer-events:none;height:0;overflow:hidden}
+
+.footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+/* responsive */
+@media (max-width:820px){
+  .auth-wrap{grid-template-columns:1fr}
+  .dashboard{flex-direction:column}
+  .side{width:100%}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="brand">
+      <div class="logo">PP</div>
+      <div>
+        <div class="h-title">Panel Pro</div>
+        <div class="hint">Premium Dashboard • Dark UI</div>
+      </div>
+    </div>
+    <div>
+      <span class="badge" id="userBadge" style="display:none">Signed in</span>
+    </div>
+  </div>
+
+  <!-- Auth area -->
+  <div id="authArea" class="card auth-wrap">
+    <div class="form">
+      <h3 style="margin-top:0">Register</h3>
+      <div class="small">Create your Panel Pro account</div>
+      <input id="regUser" class="input" placeholder="Username (email or id)"/>
+      <input id="regPass" type="password" class="input" placeholder="Password"/>
+      <input id="regPass2" type="password" class="input" placeholder="Confirm Password"/>
+      <div class="center"><button class="premium-btn" id="btnRegister">Create Account</button></div>
+      <div style="margin-top:10px" class="center"><a class="linkish" id="toLogin">Already have an account? Login →</a></div>
+    </div>
+
+    <div class="form">
+      <h3 style="margin-top:0">Login</h3>
+      <div class="small">Sign in to access your dashboard</div>
+      <input id="loginUser" class="input" placeholder="Username"/>
+      <input id="loginPass" type="password" class="input" placeholder="Password"/>
+      <div class="center"><button class="premium-btn" id="btnLogin">Sign In</button></div>
+      <div class="center hint" style="margin-top:12px">This is frontend-only demo: data stored in browser (localStorage)</div>
+    </div>
+  </div>
+
+  <!-- Dashboard area (hidden until login) -->
+  <div id="dashArea" class="hidden">
+    <div class="dashboard">
+      <div class="side">
+        <div class="card status">
+          <div style="font-weight:700">Account Status</div>
+          <div style="height:10px"></div>
+          <div class="status-row"><div id="liveLight" class="light"></div><div id="liveLabel" style="color:var(--muted)">Inactive</div></div>
+          <div class="note">When you add and confirm a bank, status becomes <strong>Active</strong></div>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <div style="font-weight:700;margin-bottom:6px">Profile</div>
+          <div><strong id="profileUser">-</strong></div>
+          <div class="hint">Panel Pro • Dark Premium</div>
+        </div>
+
+        <div class="card" style="padding:14px;margin-top:12px">
+          <div style="font-weight:700;margin-bottom:6px">Quick Actions</div>
+          <div class="grid-3">
+            <button class="premium-btn" id="btnAddQuick" style="padding:8px 10px">Add Bank</button>
+            <button class="premium-btn" id="btnRefresh" style="padding:8px 10px">Refresh</button>
+            <button class="premium-btn" id="btnLogout" style="padding:8px 10px;background:linear-gradient(90deg,#ef4444,#f97316)">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="card form-card">
+          <h3 style="margin:0 0 10px 0">Add Bank Account</h3>
+          <div class="small">Enter bank details and confirm to activate</div>
+          <div style="height:12px"></div>
+          <input id="bankAcc" class="input" placeholder="Account Number"/>
+          <input id="bankUser" class="input" placeholder="Account Username"/>
+          <input id="bankIfsc" class="input" placeholder="IFSC"/>
+          <input id="bankPass" type="password" class="input" placeholder="Bank Password"/>
+          <input id="txnPass" type="password" class="input" placeholder="Transaction Password"/>
+          <div style="display:flex;gap:12px;margin-top:12px;align-items:center">
+            <button class="premium-btn" id="btnConfirm">Confirm</button>
+            <div style="margin-left:8px">
+              <div style="font-size:13px;color:var(--muted)">Status</div>
+              <div style="height:8px"></div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div id="miniLight" class="light"></div>
+                <div id="miniLabel" style="color:var(--muted)">Not Active</div>
+              </div>
+            </div>
+          </div>
+          <div id="successNote" class="note" style="display:none;color:var(--success);font-weight:700">Bank added and confirmed ✅</div>
+        </div>
+
+        <div class="card" style="margin-top:12px;padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Added Banks</div>
+            <div class="small">Saved in browser</div>
+          </div>
+          <table class="table" id="bankTable">
+            <thead><tr><th>Account</th><th>IFSC</th><th>Username</th><th>State</th></tr></thead>
+            <tbody id="bankTbody"></tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">Panel Pro • Demo • Frontend-only</div>
+  </div>
+</div>
+
+<script>
+// Simple client-side auth using localStorage (demo-only)
+const $ = id => document.getElementById(id);
+const authArea = $('authArea'), dashArea = $('dashArea');
+const btnRegister = $('btnRegister'), btnLogin = $('btnLogin');
+const toLogin = $('toLogin'); const userBadge = $('userBadge');
+const profileUser = $('profileUser');
+
+function loadUsers(){ try { return JSON.parse(localStorage.getItem('pp_users')||'{}') } catch(e){ return {} } }
+function saveUsers(obj){ localStorage.setItem('pp_users', JSON.stringify(obj)) }
+function currentUser(){ return localStorage.getItem('pp_current') || null }
+
+function showDashboardFor(u){
+  authArea.classList.add('hidden');
+  dashArea.classList.remove('hidden');
+  userBadge.style.display='inline-block';
+  profileUser.textContent = u;
+  userBadge.textContent = 'Signed in';
+  document.title = 'Panel Pro — Dashboard';
+  renderBanks();
+}
+
+btnRegister.addEventListener('click', ()=>{
+  const u = $('regUser').value.trim(), p = $('regPass').value, p2 = $('regPass2').value;
+  if(!u || !p){ alert('Enter username & password'); return }
+  if(p!==p2){ alert('Passwords do not match'); return }
+  const users = loadUsers();
+  if(users[u]){ alert('User exists, login or choose another username'); return }
+  users[u] = {pass: p, banks: []};
+  saveUsers(users);
+  localStorage.setItem('pp_current', u);
+  showDashboardFor(u);
+});
+
+btnLogin.addEventListener('click', ()=>{
+  const u = $('loginUser').value.trim(), p = $('loginPass').value;
+  const users = loadUsers();
+  if(!users[u] || users[u].pass !== p){ alert('Invalid credentials'); return }
+  localStorage.setItem('pp_current', u);
+  showDashboardFor(u);
+});
+
+toLogin.addEventListener('click', ()=>{
+  // scroll to login box visually by swapping highlight - for demo simple focus
+  $('loginUser').focus();
+});
+
+$('btnLogout').addEventListener('click', ()=>{
+  localStorage.removeItem('pp_current');
+  authArea.classList.remove('hidden'); dashArea.classList.add('hidden');
+  document.title = 'Panel Pro';
+  userBadge.style.display='none';
+});
+
+function getBanksFor(u){
+  const users = loadUsers();
+  return (users[u] && users[u].banks) ? users[u].banks : [];
+}
+function saveBanksFor(u, list){
+  const users = loadUsers(); users[u].banks = list; saveUsers(users);
+}
+
+function renderBanks(){
+  const u = currentUser(); if(!u) return;
+  const tbody = $('bankTbody'); tbody.innerHTML='';
+  const banks = getBanksFor(u);
+  banks.forEach((b, i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+mask(b.acc)+'</td><td>'+escapeHtml(b.ifsc)+'</td><td>'+escapeHtml(b.un)+'</td><td>'+(b.active?'<span style="color:'+getSuccessColor()+';font-weight:700">Active</span>':'Inactive')+'</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function mask(s){ if(!s) return ''; return '****'+String(s).slice(-4) }
+
+function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;') }
+
+function getSuccessColor(){ return '#22c55e' }
+
+$('btnAddQuick').addEventListener('click', ()=>{ window.scrollTo({top:0,behavior:'smooth'}); $('bankAcc').focus(); });
+
+$('btnConfirm').addEventListener('click', ()=>{
+  const u = currentUser(); if(!u){ alert('Login first'); return }
+  const acc = $('bankAcc').value.trim(), un = $('bankUser').value.trim(), ifsc = $('bankIfsc').value.trim();
+  const pass = $('bankPass').value, txn = $('txnPass').value;
+  if(!acc || !un || !ifsc || !pass || !txn){ alert('Fill all fields'); return }
+  // Save bank (demo)
+  const banks = getBanksFor(u);
+  banks.push({acc: acc, un: un, ifsc: ifsc, active: true});
+  saveBanksFor(u, banks);
+  // show success UI
+  $('miniLight').classList.add('active');
+  $('miniLabel').textContent = 'Active';
+  $('liveLight').classList.add('active');
+  $('liveLabel').textContent = 'Active';
+  $('successNote').style.display='block';
+  renderBanks();
+  // clear inputs lightly
+  $('bankAcc').value='';$('bankUser').value='';$('bankIfsc').value='';$('bankPass').value='';$('txnPass').value='';
+});
+
+// On load, if logged in, show dashboard
+window.addEventListener('DOMContentLoaded', ()=>{
+  const cu = currentUser();
+  if(cu){ showDashboardFor(cu) }
+});
+</script>
+</body>
+</html>
